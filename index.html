@@ -171,7 +171,7 @@
   .locbadge{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.92);color:var(--blue);font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;z-index:2;text-transform:uppercase}
 
 /* HERO SLIDESHOW */
-.heroslides{position:relative;flex:1;width:100%;overflow:hidden}
+.heroslides{position:absolute;inset:0;width:100%;overflow:hidden;z-index:1}
 .hslide{position:absolute;inset:0;display:flex;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;z-index:1}
 .hslide.hs-on{opacity:1;z-index:2}
 .hslide .hero-inner{flex:1}
@@ -228,7 +228,7 @@
     <p>Hand-picked exotics + premium SUVs. Delivered anywhere — hotel, airport, your front door.</p>
     <div class="cta"><button class="btn" onclick="location.href='/vehicles'">Browse the Fleet</button><button class="ghost" onclick="window.open('https://wa.me/19392417326','_blank')">Message Us</button></div>
   </div></div>
-  <div class="hslide" style="background-color:#0a1220;background-image:linear-gradient(180deg,rgba(8,16,30,.55),rgba(8,16,30,.35) 40%,rgba(8,16,30,.75)),url('/cadillac-escalade-chauffeur.webp');background-size:cover,contain;background-position:center,center;background-repeat:no-repeat"><div class="wrap hero-inner"><div class="eyebrow">Chauffeur · San Juan</div><h1>Airport Transfer in <em>San Juan</em> — from <em>$75</em></h1><p>Arrive in a chauffeured Cadillac Escalade — private, on-time airport pickups and drop-offs across the metro area.</p><div class="cta"><button class="btn" onclick="location.href='/chauffeur'">Book Airport Transfer</button><button class="ghost" onclick="window.open('https://wa.me/19392417326','_blank')">Message Us</button></div></div></div>
+  <div class="hslide" style="background-image:linear-gradient(180deg,rgba(8,16,30,.55),rgba(8,16,30,.35) 40%,rgba(8,16,30,.75)),url('/cadillac-escalade-chauffeur.webp')"><div class="wrap hero-inner"><div class="eyebrow">Chauffeur · San Juan</div><h1>Airport Transfer in <em>San Juan</em> — from <em>$75</em></h1><p>Arrive in a chauffeured Cadillac Escalade — private, on-time airport pickups and drop-offs across the metro area.</p><div class="cta"><button class="btn" onclick="location.href='/chauffeur'">Book Airport Transfer</button><button class="ghost" onclick="window.open('https://wa.me/19392417326','_blank')">Message Us</button></div></div></div>
   <button class="hs-prev" aria-label="Previous slide" type="button">‹</button>
   <button class="hs-next" aria-label="Next slide" type="button">›</button>
   <div class="hs-dots"><button class="hs-dot on" type="button" aria-label="Slide 1"></button><button class="hs-dot" type="button" aria-label="Slide 2"></button></div>
