@@ -169,6 +169,19 @@
   .loccard p{color:rgba(255,255,255,.92);margin-top:4px}
   .loccard .go{margin-top:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));display:inline-block;padding:9px 18px;border-radius:999px;width:fit-content}
   .locbadge{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.92);color:var(--blue);font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;z-index:2;text-transform:uppercase}
+
+/* HERO SLIDESHOW */
+.heroslides{position:relative;flex:1;width:100%;overflow:hidden}
+.hslide{position:absolute;inset:0;display:flex;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;z-index:1}
+.hslide.hs-on{opacity:1;z-index:2}
+.hslide .hero-inner{flex:1}
+.hs-prev,.hs-next{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:rgba(10,18,32,.4);color:#fff;border:1px solid rgba(255,255,255,.3);width:44px;height:44px;border-radius:999px;font-size:22px;line-height:1;cursor:pointer;backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.hs-prev:hover,.hs-next:hover{background:var(--blue)}
+.hs-prev{left:18px}.hs-next{right:18px}
+.hs-dots{position:absolute;bottom:26px;left:0;right:0;z-index:5;display:flex;gap:9px;justify-content:center}
+.hs-dot{width:10px;height:10px;border-radius:999px;border:none;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:all .25s}
+.hs-dot.on{background:#fff;width:26px}
+@media(max-width:600px){.hs-prev,.hs-next{width:38px;height:38px;font-size:18px}.hs-dots{bottom:18px}}
 </style>
 <script type="application/ld+json">
 {
@@ -208,12 +221,18 @@
       <button class="navtoggle" aria-label="Menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
     </div>
   </nav></div>
-  <div class="wrap hero-inner">
+  <div class="heroslides">
+  <div class="hslide hs-on"><div class="wrap hero-inner">
     <div class="eyebrow">Puerto Rico · Miami</div>
     <h1>Drive <em>Luxury.</em> Book Your <em>Dream</em> Car.</h1>
     <p>Hand-picked exotics + premium SUVs. Delivered anywhere — hotel, airport, your front door.</p>
     <div class="cta"><button class="btn" onclick="location.href='/vehicles'">Browse the Fleet</button><button class="ghost" onclick="window.open('https://wa.me/19392417326','_blank')">Message Us</button></div>
-  </div>
+  </div></div>
+  <div class="hslide" style="background-image:linear-gradient(180deg,rgba(8,16,30,.55),rgba(8,16,30,.35) 40%,rgba(8,16,30,.75)),url('/cadillac-escalade-chauffeur.webp')"><div class="wrap hero-inner"><div class="eyebrow">Chauffeur · San Juan</div><h1>Airport Transfer in <em>San Juan</em> — from <em>$75</em></h1><p>Arrive in a chauffeured Cadillac Escalade — private, on-time airport pickups and drop-offs across the metro area.</p><div class="cta"><button class="btn" onclick="location.href='/chauffeur'">Book Airport Transfer</button><button class="ghost" onclick="window.open('https://wa.me/19392417326','_blank')">Message Us</button></div></div></div>
+  <button class="hs-prev" aria-label="Previous slide" type="button">‹</button>
+  <button class="hs-next" aria-label="Next slide" type="button">›</button>
+  <div class="hs-dots"><button class="hs-dot on" type="button" aria-label="Slide 1"></button><button class="hs-dot" type="button" aria-label="Slide 2"></button></div>
+</div>
 </section>
 
 <section class="sec locsec" id="locations"><div class="wrap">
@@ -414,6 +433,10 @@ function doBook(){document.getElementById('mBookMsg').style.display='block'}
 var popCars=POPULAR.map(function(s){return cars.find(function(c){return c.slug===s;});}).filter(Boolean);
 document.getElementById('popgrid').innerHTML=popCars.map(fcard).join('');
 document.querySelectorAll('.navlinks a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.navlinks').classList.remove('open');});});
+</script>
+
+<script>
+(function(){var hs=document.querySelector(".heroslides");if(!hs)return;var slides=hs.querySelectorAll(".hslide"),dots=hs.querySelectorAll(".hs-dot"),i=0,n=slides.length,t;function go(k){i=(k+n)%n;slides.forEach(function(s,x){s.classList.toggle("hs-on",x===i);});dots.forEach(function(d,x){d.classList.toggle("on",x===i);});}function nx(){go(i+1);}function pv(){go(i-1);}function st(){sp();t=setInterval(nx,6000);}function sp(){if(t)clearInterval(t);}var bn=hs.querySelector(".hs-next"),bp=hs.querySelector(".hs-prev");if(bn)bn.addEventListener("click",function(){nx();st();});if(bp)bp.addEventListener("click",function(){pv();st();});dots.forEach(function(d,x){d.addEventListener("click",function(){go(x);st();});});hs.addEventListener("mouseenter",sp);hs.addEventListener("mouseleave",st);st();})();
 </script>
 </body>
 </html>
